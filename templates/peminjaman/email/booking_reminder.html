@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminder Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #ffc107;
+            color: #212529;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+        }
+        .content {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 0 0 5px 5px;
+        }
+        .reminder-icon {
+            font-size: 48px;
+            color: #ffc107;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .detail-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .detail-row {
+            margin: 10px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            font-weight: bold;
+            color: #495057;
+            display: inline-block;
+            width: 150px;
+        }
+        .value {
+            color: #212529;
+        }
+        .highlight-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ site_name }}</h1>
+        <p>Reminder Peminjaman Ruangan</p>
+    </div>
+    
+    <div class="content">
+        <div class="reminder-icon">🔔</div>
+        
+        <h2 style="text-align: center; color: #ffc107;">Pengingat Booking</h2>
+        <p style="text-align: center;">
+            Halo {{ booking.nama_peminjam }}, ini adalah pengingat untuk peminjaman ruangan Anda.
+        </p>
+        
+        <div class="highlight-box">
+            <h3 style="margin-top: 0; color: #856404;">
+                ⏰ Booking Anda {{ days_before }} hari lagi!
+            </h3>
+            <p style="margin: 5px 0 0 0;">
+                Tanggal: <strong>{{ booking.tanggal|date:"l, d F Y" }}</strong><br>
+                Waktu: <strong>{{ booking.get_time_slots_display }}</strong>
+            </p>
+        </div>
+        
+        <div class="detail-box">
+            <h3 style="margin-top: 0;">Detail Booking</h3>
+            
+            <div class="detail-row">
+                <span class="label">ID Booking:</span>
+                <span class="value"><strong>#{{ booking.id }}</strong></span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Ruangan:</span>
+                <span class="value">{{ booking.ruangan.nama }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Tanggal:</span>
+                <span class="value">{{ booking.tanggal|date:"l, d F Y" }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Waktu:</span>
+                <span class="value">{{ booking.get_time_slots_display }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Jumlah Peserta:</span>
+                <span class="value">{{ booking.jumlah_peserta }} orang</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Tujuan:</span>
+                <span class="value">{{ booking.tujuan }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Perlengkapan:</span>
+                <span class="value">{{ booking.get_perlengkapan_display }}</span>
+            </div>
+        </div>
+        
+        <div class="highlight-box">
+            <strong>📝 Checklist Persiapan:</strong>
+            <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                <li>Pastikan Anda datang 15 menit sebelum waktu booking</li>
+                <li>Bawa surat izin asli jika diperlukan</li>
+                <li>Koordinasi dengan panitia jika ada kebutuhan khusus</li>
+                <li>Persiapkan perlengkapan tambahan yang telah Anda request</li>
+            </ul>
+        </div>
+        
+        <p style="text-align: center; margin-top: 30px;">
+            Jika ada perubahan atau pembatalan, silakan hubungi admin gereja segera.<br>
+            Terima kasih!
+        </p>
+    </div>
+    
+    <div class="footer">
+        <p>© 2024 {{ site_name }}<br>
+        Email ini dikirim secara otomatis, mohon tidak membalas email ini.</p>
+    </div>
+</body>
+</html>

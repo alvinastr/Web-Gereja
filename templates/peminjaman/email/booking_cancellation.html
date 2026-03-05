@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembatalan Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #dc3545;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+        }
+        .content {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 0 0 5px 5px;
+        }
+        .cancel-icon {
+            font-size: 48px;
+            color: #dc3545;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .detail-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .detail-row {
+            margin: 10px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            font-weight: bold;
+            color: #495057;
+            display: inline-block;
+            width: 150px;
+        }
+        .value {
+            color: #212529;
+        }
+        .status-badge {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 14px;
+        }
+        .reason-box {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ site_name }}</h1>
+        <p>Pembatalan Peminjaman Ruangan</p>
+    </div>
+    
+    <div class="content">
+        <div class="cancel-icon">✗</div>
+        
+        <h2 style="text-align: center; color: #dc3545;">Booking Dibatalkan</h2>
+        <p style="text-align: center;">Mohon maaf, peminjaman ruangan Anda telah dibatalkan oleh admin.</p>
+        
+        <div class="detail-box">
+            <h3 style="margin-top: 0;">Detail Booking</h3>
+            
+            <div class="detail-row">
+                <span class="label">ID Booking:</span>
+                <span class="value"><strong>#{{ booking.id }}</strong></span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Status:</span>
+                <span class="status-badge">{{ booking.get_status_display }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Ruangan:</span>
+                <span class="value">{{ booking.ruangan.nama }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Tanggal:</span>
+                <span class="value">{{ booking.tanggal|date:"l, d F Y" }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Waktu:</span>
+                <span class="value">{{ booking.get_time_slots_display }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Nama Peminjam:</span>
+                <span class="value">{{ booking.nama_peminjam }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Dibatalkan Pada:</span>
+                <span class="value">{{ booking.cancelled_at|date:"d F Y, H:i" }} WIB</span>
+            </div>
+        </div>
+        
+        <div class="reason-box">
+            <strong>Alasan Pembatalan:</strong>
+            <p style="margin: 10px 0 0 0;">{{ booking.cancelled_reason }}</p>
+        </div>
+        
+        <p style="text-align: center; margin-top: 30px;">
+            Jika Anda memiliki pertanyaan atau ingin mengajukan booking baru,<br>
+            silakan hubungi admin gereja atau kunjungi website kami.
+        </p>
+    </div>
+    
+    <div class="footer">
+        <p>© 2024 {{ site_name }}<br>
+        Email ini dikirim secara otomatis, mohon tidak membalas email ini.</p>
+    </div>
+</body>
+</html>

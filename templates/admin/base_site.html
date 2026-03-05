@@ -1,0 +1,75 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Find the navbar right menu
+    var navbarRight = document.querySelector('#jazzy-navbar .navbar-nav.ms-auto');
+    
+    if (navbarRight) {
+        // Create Homepage button
+        var homepageLi = document.createElement('li');
+        homepageLi.className = 'nav-item';
+        homepageLi.innerHTML = '<a href="/" class="btn btn-success btn-sm me-2" style="display: inline-flex; align-items: center; gap: 5px;"><i class="fas fa-home"></i><span class="d-none d-md-inline">Homepage</span></a>';
+        
+        // Create Logout button
+        var logoutLi = document.createElement('li');
+        logoutLi.className = 'nav-item';
+        var csrfToken = document.querySelector('[name=csrfmiddlewaretoken]') ? document.querySelector('[name=csrfmiddlewaretoken]').value : '';
+        logoutLi.innerHTML = '<form method="post" action="/" style="display: inline; margin: 0;"><input type="hidden" name="csrfmiddlewaretoken" value="' + csrfToken + '"><button type="submit" class="btn btn-danger btn-sm me-2" style="display: inline-flex; align-items: center; gap: 5px;"><i class="fas fa-sign-out-alt"></i><span class="d-none d-md-inline">Logout</span></button></form>';
+        
+        // Insert at the beginning of the right navbar
+        navbarRight.insertBefore(logoutLi, navbarRight.firstChild);
+        navbarRight.insertBefore(homepageLi, navbarRight.firstChild);
+    }
+    
+    // Session timeout warning system
+    {% if user.is_authenticated %}
+    var sessionTimeout = {{ session_timeout_seconds|default:1200 }} * 1000; // Convert to milliseconds
+    var warningTime = sessionTimeout - (2 * 60 * 1000); // Warn 2 minutes before timeout
+    
+    // Reset session timer on user activity
+    var activityEvents = ['mousedown', 'keypress', 'scroll', 'touchstart'];
+    var sessionTimer;
+    var warningTimer;
+    
+    function resetSessionTimer() {
+        // Clear existing timers
+        clearTimeout(sessionTimer);
+        clearTimeout(warningTimer);
+        
+        // Set warning timer (2 minutes before logout)
+        warningTimer = setTimeout(function() {
+            var timeLeft = 2;
+            var confirmed = confirm('Sesi Anda akan berakhir dalam ' + timeLeft + ' menit karena tidak aktif. Klik OK untuk tetap login.');
+            if (confirmed) {
+                // User clicked OK, make a request to keep session alive
+                fetch(window.location.href, {
+                    method: 'GET',
+                    credentials: 'same-origin'
+                }).then(function() {
+                    resetSessionTimer();
+                });
+            }
+        }, warningTime);
+        
+        // Set session timeout timer
+        sessionTimer = setTimeout(function() {
+            alert('Sesi Anda telah berakhir. Anda akan diarahkan ke halaman login.');
+            window.location.href = '/login/';
+        }, sessionTimeout);
+    }
+    
+    // Listen for user activity
+    activityEvents.forEach(function(event) {
+        document.addEventListener(event, resetSessionTimer, true);
+    });
+    
+    // Initialize timer
+    resetSessionTimer();
+    {% endif %}
+});
+</script>
+{% endblock %}

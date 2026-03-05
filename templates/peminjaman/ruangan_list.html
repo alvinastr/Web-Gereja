@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} - Gereja YP2{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/peminjaman.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <div class="hero-section">
+                <i class="fas fa-door-open fa-4x text-primary mb-3"></i>
+                <h1 class="display-5 fw-bold mb-3">Peminjaman Ruangan</h1>
+                <p class="lead text-muted">Pilih ruangan yang sesuai dengan kebutuhan kegiatan Anda</p>
+            </div>
+        </div>
+    </div>
+
+    {% if ruangan_list %}
+    <div class="row g-4">
+        {% for ruangan in ruangan_list %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-hover ruangan-card">
+                <div class="card-image-wrapper">
+                    {% if ruangan.gambar %}
+                    <img src="{{ ruangan.gambar.url }}" class="card-img-top" alt="{{ ruangan.nama }}">
+                    {% else %}
+                    <div class="card-img-top-placeholder">
+                        <i class="fas fa-door-open fa-4x"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-badge">
+                        <span class="badge bg-success">
+                            <i class="fas fa-check-circle me-1"></i>Tersedia
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-body d-flex flex-column">
+                    <h4 class="card-title mb-3">
+                        <i class="fas fa-building text-primary me-2"></i>{{ ruangan.nama }}
+                    </h4>
+                    
+                    <div class="room-info-grid mb-3">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="info-text">
+                                <small class="text-muted d-block">Kapasitas</small>
+                                <strong>{{ ruangan.kapasitas }} orang</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="info-text">
+                                <small class="text-muted d-block">Jam Operasional</small>
+                                <strong>07:00 - 22:00</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if ruangan.fasilitas %}
+                    <div class="facilities-box mb-3">
+                        <h6 class="mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>Fasilitas:
+                        </h6>
+                        <p class="small mb-0 text-muted">{{ ruangan.fasilitas|truncatewords:15 }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mt-auto">
+                        <a href="{% url 'peminjaman:booking_calendar' ruangan.id %}" 
+                           class="btn btn-primary w-100 btn-booking">
+                            <i class="fas fa-calendar-check me-2"></i>Booking Sekarang
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-info text-center py-5">
+                <i class="fas fa-info-circle fa-3x mb-3 d-block"></i>
+                <h5>Belum Ada Ruangan Tersedia</h5>
+                <p class="mb-0">Saat ini belum ada ruangan yang tersedia untuk dipinjam.</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <div class="card shadow-sm">
+                <div class="card-body py-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-history me-2"></i>Sudah Pernah Booking?
+                    </h5>
+                    <p class="text-muted mb-3">Lihat riwayat dan status booking Anda</p>
+                    <a href="{% url 'peminjaman:my_bookings' %}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-list me-2"></i>Lihat Riwayat Booking Saya
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/peminjaman.js' %}"></script>
+{% endblock %}

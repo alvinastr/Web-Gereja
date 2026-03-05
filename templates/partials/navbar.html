@@ -1,0 +1,62 @@
+{% load static %}
+<nav class="custom-navbar">
+  <div class="navbar-container">
+    <a href="{% url 'index' %}" class="navbar-logo">
+      <img
+        src="{% static 'img/logo-Yp.png' %}"
+        alt="Logo Stasi Yohanes Paulus II"
+        class="navbar-logo-img"
+      />
+      <span>St. Yohanes Paulus II</span>
+    </a>
+
+    <div class="navbar-nav">
+      <a href="{% url 'index' %}">Tentang</a>
+
+      <div class="custom-dropdown">
+        <a href="#" class="dropbtn">Jadwal <i data-feather="chevron-down"></i></a>
+        <div class="dropdown-content">
+          <a href="{% url 'jadwal_misa' %}">Jadwal Misa</a>
+          <a href="{% url 'jadwal_petugas' %}">Jadwal Petugas</a>
+        </div>
+      </div>
+
+      <a href="{% url 'kilas_berita' %}">Kilas Berita</a>
+      
+      <div class="custom-dropdown">
+        <a href="#" class="dropbtn">Layanan <i data-feather="chevron-down"></i></a>
+        <div class="dropdown-content">
+          <a href="{% url 'peminjaman:ruangan_list' %}">Peminjaman Ruangan</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar-extra">
+      {% if user.is_authenticated %}
+      <div class="custom-dropdown">
+        <a href="#" class="dropbtn user-menu-btn">
+          <i data-feather="user"></i>
+          <span>{{ user.get_full_name|default:user.username }}</span>
+          <i data-feather="chevron-down"></i>
+        </a>
+        <div class="dropdown-content">
+          {% if user.is_staff %}
+          <a href="{% url 'admin:index' %}">
+            <i data-feather="settings"></i> Dashboard Admin
+          </a>
+          {% endif %}
+          <a href="{% url 'logout' %}">
+            <i data-feather="log-out"></i> Logout
+          </a>
+        </div>
+      </div>
+      {% else %}
+      <a href="{% url 'login' %}" class="login-btn">
+        <i data-feather="log-in"></i> Login
+      </a>
+      {% endif %}
+      <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
+      <a href="#" id="close-menu"><i data-feather="x"></i></a>
+    </div>
+  </div>
+</nav>

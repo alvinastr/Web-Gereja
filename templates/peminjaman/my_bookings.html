@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Riwayat Booking - Gereja YP2{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/peminjaman.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <a href="{% url 'peminjaman:ruangan_list' %}" class="btn btn-outline-secondary mb-3">
+                <i class="fas fa-arrow-left me-2"></i>Kembali
+            </a>
+            <h1 class="mb-3">Riwayat Booking Saya</h1>
+        </div>
+    </div>
+
+    {% if bookings %}
+    <div class="row">
+        {% for booking in bookings %}
+        <div class="col-12 mb-3">
+            <div class="card shadow-sm booking-history-card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5 class="card-title">
+                                <i class="fas fa-door-open me-2"></i>{{ booking.ruangan.nama }}
+                            </h5>
+                            
+                            <div class="booking-details">
+                                <p class="mb-2">
+                                    <i class="fas fa-calendar me-2"></i>
+                                    <strong>{{ booking.tanggal|date:"l, d F Y" }}</strong>
+                                </p>
+                                <p class="mb-2">
+                                    <i class="fas fa-clock me-2"></i>
+                                    {{ booking.get_time_slots_display }}
+                                </p>
+                                <p class="mb-2">
+                                    <i class="fas fa-users me-2"></i>
+                                    {{ booking.jumlah_peserta }} peserta
+                                </p>
+                                <p class="mb-2">
+                                    <i class="fas fa-clipboard me-2"></i>
+                                    {{ booking.tujuan|truncatewords:15 }}
+                                </p>
+                                
+                                {% if booking.status == 'CANCELLED' %}
+                                <div class="alert alert-danger mt-3 mb-0">
+                                    <i class="fas fa-times-circle me-2"></i>
+                                    <strong>Dibatalkan:</strong> {{ booking.cancelled_reason }}
+                                    <br>
+                                    <small>Dibatalkan pada: {{ booking.cancelled_at|date:"d M Y H:i" }}</small>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 text-md-end">
+                            <div class="mb-3">
+                                {% if booking.status == 'CONFIRMED' %}
+                                <span class="badge bg-success fs-6">
+                                    <i class="fas fa-check-circle me-1"></i>{{ booking.get_status_display }}
+                                </span>
+                                {% elif booking.status == 'PENDING' %}
+                                <span class="badge bg-warning fs-6">
+                                    <i class="fas fa-clock me-1"></i>{{ booking.get_status_display }}
+                                </span>
+                                {% else %}
+                                <span class="badge bg-danger fs-6">
+                                    <i class="fas fa-times-circle me-1"></i>{{ booking.get_status_display }}
+                                </span>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="booking-id mb-2">
+                                <small class="text-muted">ID: #{{ booking.id }}</small>
+                            </div>
+                            
+                            <div class="booking-date">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar-plus me-1"></i>
+                                    Dibuat: {{ booking.created_at|date:"d M Y" }}
+                                </small>
+                            </div>
+                            
+                            {% if booking.is_past %}
+                            <div class="mt-2">
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-history me-1"></i>Sudah Lewat
+                                </span>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination if needed in the future -->
+    
+    {% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card text-center py-5">
+                <div class="card-body">
+                    <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">Belum Ada Booking</h4>
+                    <p class="text-muted mb-4">Anda belum pernah melakukan peminjaman ruangan.</p>
+                    <a href="{% url 'peminjaman:ruangan_list' %}" class="btn btn-primary">
+                        <i class="fas fa-plus-circle me-2"></i>Buat Booking Baru
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
